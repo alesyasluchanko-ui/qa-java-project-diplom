@@ -36,31 +36,54 @@ public class BurgerTest {
     }
 
     @Test
-    public void addIngredientAddsItemToList() {
+    public void addIngredientIncreasesListSize() {
         burger.addIngredient(firstIngredient);
         assertEquals(1, burger.ingredients.size());
+    }
+
+    @Test
+    public void addIngredientAddsExactItemToList() {
+        burger.addIngredient(firstIngredient);
         assertTrue(burger.ingredients.contains(firstIngredient));
     }
 
     @Test
-    public void removeIngredientDeletesItemFromList() {
+    public void removeIngredientDecreasesListSize() {
         burger.addIngredient(firstIngredient);
         burger.addIngredient(secondIngredient);
 
         burger.removeIngredient(0);
 
         assertEquals(1, burger.ingredients.size());
+    }
+
+    @Test
+    public void removeIngredientDeletesExactItemFromList() {
+        burger.addIngredient(firstIngredient);
+        burger.addIngredient(secondIngredient);
+
+        burger.removeIngredient(0);
+
         assertEquals(secondIngredient, burger.ingredients.get(0));
     }
 
     @Test
-    public void moveIngredientChangesOrderInList() {
+    public void moveIngredientMovesSecondItemToFirstPosition() {
         burger.addIngredient(firstIngredient);
         burger.addIngredient(secondIngredient);
 
         burger.moveIngredient(0, 1);
 
         assertEquals(secondIngredient, burger.ingredients.get(0));
+    }
+
+    @Test
+    public void moveIngredientMovesFirstItemToSecondPosition() {
+        burger.addIngredient(firstIngredient);
+        burger.addIngredient(secondIngredient);
+
+        burger.moveIngredient(0, 1);
+
         assertEquals(firstIngredient, burger.ingredients.get(1));
     }
 
